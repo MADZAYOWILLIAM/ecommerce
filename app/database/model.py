@@ -112,3 +112,35 @@ class Payment(SQLModel, table=True):
 
     # Relationships
     order: Optional[Order] = Relationship(back_populates="payment")
+
+
+class Seller(SQLModel, table=True):
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    name: str
+    email: str
+    password: str
+    address: str
+    phone: str
+
+    # Relationships
+    products: List[Product] = Relationship(back_populates="seller")
+
+
+    Product.seller = Relationship(back_populates="products")
+
+class Admin(SQLModel, table=True):
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    name: str
+    email: str
+    password: str
+
+
+class SupportTicket(SQLModel, table=True):
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    customer_id: UUID = Field(foreign_key="customer.id")
+    subject: str
+    description: str
+    status: str
+
+    # Relationships
+    customer: Optional[Customer] = Relationship(back_populates="support_tickets")
